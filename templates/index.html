@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Connect 4</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin-top: 30px;
+}
+table {
+  margin: 12px auto;
+  background: blue;
+  padding: 8px;
+  border-spacing: 6px;
+  border-radius: 8px;
+}
+td {
+  width: 55px;
+  height: 55px;
+  padding: 0;
+  background: white;
+  border-radius: 50%;
+}
+button {
+  width: 57px;
+  height: 32px;
+  margin: 1px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.c1, .c2 {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+}
+.c1 {
+  background: red;
+}
+.c2 {
+  background: yellow;
+}
+.c3 {
+  animation: drop 0.3s ease-in;
+}
+@keyframes drop {
+  from { transform: translateY(-250px); }
+  to { transform: translateY(0); }
+}
+.c4 {
+  width: 100px;
+  height: 35px;
+  margin-top: 10px;
+}
+</style>
+</head>
+<body>
+
+{% if c == 1 %}
+  <h2>Player 1 Wins!</h2>
+{% elif c == 2 %}
+  <h2>Player 2 Wins!</h2>
+{% elif d %}
+  <h2>Draw!</h2>
+{% elif b == 1 %}
+  <h2>Player 1 Turn (Red)</h2>
+{% else %}
+  <h2>Player 2 Turn (Yellow)</h2>
+{% endif %}
+
+<form method="post">
+  <div>
+    {% for j in range(7) %}
+      <button id="{{ j + 1 }}" class="{{ j + 1 }}" name="col" value="{{ j }}">{{ j + 1 }}</button>
+    {% endfor %}
+  </div>
+
+  <table>
+    {% for i in range(6) %}
+      <tr>
+        {% for j in range(7) %}
+          <td>
+            {% if a[i][j] == 1 %}
+              <div class="c1 {% if e[0] == i and e[1] == j %}c3{% endif %}"></div>
+            {% elif a[i][j] == 2 %}
+              <div class="c2 {% if e[0] == i and e[1] == j %}c3{% endif %}"></div>
+            {% endif %}
+          </td>
+        {% endfor %}
+      </tr>
+    {% endfor %}
+  </table>
+
+  <button id="8" class="c4" name="reset" value="1">Reset</button>
+</form>
+
+</body>
+</html>
