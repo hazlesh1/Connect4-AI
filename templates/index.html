@@ -52,23 +52,41 @@ button {
   height: 35px;
   margin-top: 10px;
 }
+.c5 {
+  margin: 8px 0;
+  font-size: 14px;
+}
 </style>
 </head>
 <body>
 
 {% if c == 1 %}
-  <h2>Player 1 Wins!</h2>
+  <h2>You Win!</h2>
 {% elif c == 2 %}
-  <h2>Player 2 Wins!</h2>
+  <h2>AI Wins!</h2>
 {% elif d %}
   <h2>Draw!</h2>
 {% elif b == 1 %}
-  <h2>Player 1 Turn (Red)</h2>
+  <h2>Your Turn (Red)</h2>
 {% else %}
-  <h2>Player 2 Turn (Yellow)</h2>
+  <h2>AI Turn (Yellow)</h2>
 {% endif %}
 
+<div class="c5">
+  Started: {{ "You (Red)" if s0 == 1 else "AI (Yellow)" }} |
+  Wins: {{ st.wins }} | Losses: {{ st.losses }} | Draws: {{ st.draws }}
+</div>
+
 <form method="post">
+  <div class="c5">
+    Difficulty:
+    <select name="diff" onchange="this.form.submit()">
+      <option value="easy" {% if z == "easy" %}selected{% endif %}>Easy (Depth 2)</option>
+      <option value="medium" {% if z == "medium" %}selected{% endif %}>Medium (Depth 4)</option>
+      <option value="hard" {% if z == "hard" %}selected{% endif %}>Hard (Depth 6)</option>
+    </select>
+  </div>
+
   <div>
     {% for j in range(7) %}
       <button id="{{ j + 1 }}" class="{{ j + 1 }}" name="col" value="{{ j }}">{{ j + 1 }}</button>
@@ -92,6 +110,7 @@ button {
   </table>
 
   <button id="8" class="c4" name="reset" value="1">Reset</button>
+  <button id="9" class="c4" name="clear_stats" value="1">Clear Stats</button>
 </form>
 
 </body>
