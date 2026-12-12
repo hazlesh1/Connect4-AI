@@ -2,17 +2,18 @@ from easyAI import TwoPlayerGame, Negamax, AI_Player, Human_Player
 from board import g, h
 
 def score(a, p):
+    r = len(a)
     o = 2 if p == 1 else 1
     s = 0
-    for i in range(6):
+    for i in range(r):
         if a[i][3] == p: s += 3
         elif a[i][3] == o: s -= 3
 
     # loop board
-    for i in range(6):
+    for i in range(r):
         for j in range(7):
             for dr, dc in ((0, 1), (1, 0), (1, 1), (-1, 1)):
-                if 0 <= i + 3 * dr < 6 and 0 <= j + 3 * dc < 7:
+                if 0 <= i + 3 * dr < r and 0 <= j + 3 * dc < 7:
                     w = [a[i + k * dr][j + k * dc] for k in range(4)]
                     cp = w.count(p)
                     co = w.count(o)
@@ -33,7 +34,7 @@ class G(TwoPlayerGame):
         return [j for j in (3, 2, 4, 1, 5, 0, 6) if self.a[0][j] == 0]
 
     def make_move(self, j):
-        for i in range(5, -1, -1):
+        for i in range(len(self.a) - 1, -1, -1):
             if self.a[i][j] == 0:
                 self.a[i][j] = self.current_player
                 self.m.append((i, j))

@@ -1,0 +1,18 @@
+<div class="row g-2 justify-content-center mb-3">
+  <div class="col-auto">
+    <label class="form-label small mb-1">Difficulty</label>
+    <select name="diff" class="form-select form-select-sm" onchange="this.form.submit()">
+      <option value="easy" {% if z == "easy" %}selected{% endif %}>Easy</option>
+      <option value="medium" {% if z == "medium" %}selected{% endif %}>Medium</option>
+      <option value="hard" {% if z == "hard" %}selected{% endif %}>Hard</option>
+    </select>
+  </div>
+  <div class="col-auto">
+    <label class="form-label small mb-1">Rows</label>
+    <select name="rows" class="form-select form-select-sm" onchange="this.form.submit()">
+      {% for n in rows %}
+        <option value="{{ n }}" {% if r == n %}selected{% endif %}>{{ n }}</option>
+      {% endfor %}
+    </select>
+  </div>
+</div>

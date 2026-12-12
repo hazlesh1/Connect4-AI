@@ -1,0 +1,28 @@
+<div class="table-responsive">
+  <table class="board">
+    <thead>
+      <tr>
+        {% for j in range(7) %}
+          <th class="btn-cell">
+            <button id="{{ j + 1 }}" class="btn btn-light btn-sm col-btn" name="col" value="{{ j }}" {% if c != 0 or d or a[0][j] != 0 %}disabled{% endif %}>{{ j + 1 }}</button>
+          </th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for i in range(r) %}
+        <tr>
+          {% for j in range(7) %}
+            <td data-col="{{ j }}">
+              {% if a[i][j] == 1 %}
+                <div class="c1 {% if e[0] == i and e[1] == j %}c3{% endif %}"></div>
+              {% elif a[i][j] == 2 %}
+                <div class="c2 {% if e[0] == i and e[1] == j %}c3{% endif %}"></div>
+              {% endif %}
+            </td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
